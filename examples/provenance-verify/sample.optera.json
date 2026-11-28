@@ -1,0 +1,50 @@
+{
+  "receipt": {
+    "schema_version": "optera.provenance.v1",
+    "subject_kind": "lightfold_workbook",
+    "subject_id": "lightfold:MSFT:annual:golden",
+    "determinism_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "freshness": {
+      "data_as_of": "2026-06-30T00:00:00Z",
+      "source_count": 1,
+      "analyst_override_count": 0,
+      "oldest_source_at": "2026-06-30T00:00:00Z",
+      "newest_source_at": "2026-06-30T00:00:00Z"
+    },
+    "claims": [
+      {
+        "claim_id": "cell:Income!B2",
+        "label": "Caf\u00e9 revenue",
+        "value": 245122,
+        "margin": 0.123456789,
+        "near_one": 1.0000001,
+        "delta": -42.5,
+        "override": false,
+        "note": null,
+        "source_ids": [
+          "sec_edgar:0000789019:2026-06-30"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "sec_edgar:0000789019:2026-06-30",
+        "kind": "sec_edgar",
+        "label": "MSFT 10-K FY2026",
+        "uri": null,
+        "observed_at": "2026-06-30T00:00:00Z"
+      }
+    ],
+    "claim_count": 1,
+    "source_count": 1,
+    "discrepancy_count": 0
+  },
+  "signet_seal": {
+    "schema_version": 1,
+    "payload_sha256": "e787e96f6dcaf7e9a0a4f1708a83882bbbdabf43cb61632868acaaddf903928d",
+    "determinism_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sealed_at": "2026-11-27T17:00:00Z",
+    "seal": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "canonical_bytes": 805
+  }
+}
