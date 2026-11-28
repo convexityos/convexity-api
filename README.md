@@ -132,15 +132,16 @@ Set `CONVEXITY_API_KEY` to a minted key, then:
 - [`examples/python/quickstart.py`](examples/python/quickstart.py) - Python, stdlib only
 - [`examples/typescript/quickstart.ts`](examples/typescript/quickstart.ts) - TypeScript, Node 18+, no dependencies
 - [`examples/mandated-agent/`](examples/mandated-agent/) - Delegated `am/1` Agent Mandate guard over Convexity MCP using [`mcp/mandate-pricing.json`](mcp/mandate-pricing.json) (Node 22.6+, no dependencies)
+- [`examples/provenance-verify/`](examples/provenance-verify/) - Zero-dependency offline and zero-payload `optera.provenance.v1` (`.optera.json`) receipt verifier in Python and TypeScript (no API key required)
 
 ## Typed SDK
 
-- [`sdk/typescript/`](sdk/typescript/) - Zero-dependency typed TypeScript client covering all 22 REST paths (25 operations) with `DataEnvelope<T>` freshness helpers and contract tests verified against `openapi.json`
+- [`sdk/typescript/`](sdk/typescript/) - Zero-dependency typed TypeScript client covering all 22 REST paths (25 operations) with `DataEnvelope<T>` freshness helpers, offline `optera.provenance.v1` canonicalization/verification (`provenance.ts`), and contract tests verified against `openapi.json`
 
 ## Python SDK, CLI & Agent Evals
 
-- [`sdk/python/`](sdk/python/) - Zero-dependency Python 3.11+ SDK and `convexity_sdk` CLI covering all 22 REST paths (25 operations) with `DataEnvelope` freshness assertions (`--strict-freshness`) and OpenAPI contract tests
-- [`evals/`](evals/) - Offline Agent Provenance & Freshness Eval Harness testing `data_as_of` citations, `data: null` handling, stale/failed fail-closed behavior, and observational portfolio boundaries
+- [`sdk/python/`](sdk/python/) - Zero-dependency Python 3.11+ SDK and `convexity_sdk` CLI covering all 22 REST paths (25 operations) with `DataEnvelope` freshness assertions (`--strict-freshness`), keyless offline `verify-receipt` for `.optera.json` bundles, and OpenAPI contract tests
+- [`evals/`](evals/) - Offline Agent Provenance & Freshness Eval Harness testing `data_as_of` citations, `data: null` handling, stale/failed fail-closed behavior, observational portfolio boundaries, and tampered/unsealed `optera.provenance.v1` receipt honesty
 
 ## Codegen
 

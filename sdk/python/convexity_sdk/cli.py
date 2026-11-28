@@ -11,6 +11,10 @@ from typing import Any, Optional, Sequence
 
 from .client import ConvexityApiError, ConvexityClient, DEFAULT_BASE_URL
 from .envelope import ConvexityStaleDataError, DataEnvelope
+from .provenance import (
+    verify_optera_provenance_bundle,
+    verify_optera_provenance_bundle_offline,
+)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -65,6 +69,22 @@ def _build_parser() -> argparse.ArgumentParser:
     p_screen.add_argument("--sort-by", default=None)
 
     sub.add_parser("limits", help="Show quota and rate-limit state for this key.")
+
+    p_verify = sub.add_parser(
+        "verify-receipt",
+        help="Verify an optera.provenance.v1 .optera.json bundle locally (no API key required).",
+    )
+    p_verify.add_argument("path", help="Path to a .optera.json bundle or raw provenance receipt JSON file.")
+    p_verify.add_argument(
+        "--online",
+        action="store_true",
+        help="Also verify the 4-string Signet seal tuple against anonymous POST /api/verify/seal.",
+    )
+    p_verify.add_argument(
+        "--verify-base-url",
+        default="https://convexityos.com",
+        help="Origin for anonymous POST /api/verify/seal (default: https://convexityos.com).",
+    )
     return parser
 
 
@@ -85,6 +105,24 @@ def main(
 ) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
+
+    if args.command == "verify-receipt":
+        try:
+            with open(args.path, "r", encoding="utf-8") as fh:
+                payload = json.load(fh)
+        except (OSError, ValueError) as err:
+            print(f"receipt read error: {err}", file=sys.stderr)
+            return 2
+
+        if args.online:
+            verdict = verify_optera_provenance_bundle(payload, base_url=args.verify_base_url)
+            ok = verdict.valid_schema and verdict.hash_matches_seal and bool(verdict.issuer_attested)
+        else:
+            verdict = verify_optera_provenance_bundle_offline(payload)
+            ok = verdict.valid_schema and (verdict.hash_matches_seal if verdict.sealed else True)
+
+        print(json.dumps(asdict(verdict), indent=2))
+        return 0 if ok else 1
 
     if client is None:
         key = args.api_key or os.environ.get("CONVEXITY_API_KEY", "")
