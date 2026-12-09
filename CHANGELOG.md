@@ -2,6 +2,10 @@
 
 Notable changes to the public `/api/v1` surface. The OpenAPI snapshot in this repo is refreshed alongside each entry, so the commit history of `openapi.json` is the machine-readable diff log.
 
+## v1.1.0 (2026-12-09)
+
+- **Spreadsheet Add-Ins (`sdk/sheets/`):** Added Excel Office.js custom-function batcher (`=CVX.METRIC`, `=CVX.KPI`, `=CVX.SCORE`, `=CVX.DEBT`, up to 200 cells per micro-batch) and Google Sheets Apps Script integration (`=CVX_METRIC`, `=CVX_KPI`, `=CVX_SCORE`, `=CVX_DEBT`).
+
 ## v1.0.0 (2026-12-09)
 
 - **Offline `optera.provenance.v1` verifiers (Python & TypeScript):** Zero-dependency canonical JSON hashing and receipt verification (`verify-receipt` CLI, zero-payload remote Signet verification, cross-language golden vectors).
