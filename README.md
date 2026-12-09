@@ -1,6 +1,10 @@
 # Convexity Public API
 
-Developer home for the [Convexity](https://convexityos.com) public API: a pinned OpenAPI spec, the MCP server manifest, and runnable quickstarts. This repo holds the contract, not the implementation.
+[![CI](https://github.com/convexityos/convexity-api/actions/workflows/ci.yml/badge.svg)](https://github.com/convexityos/convexity-api/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/convexityos/convexity-api?style=flat-square)](https://github.com/convexityos/convexity-api/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
+
+Developer home for the [Convexity](https://convexityos.com) public API: pinned OpenAPI contract, MCP server manifest, zero-dependency Python & TypeScript SDKs, offline `optera.provenance.v1` receipt verifiers, and an 8-case financial agent freshness & provenance eval suite. This repo holds the public contract, SDKs, verifiers, and evals.
 
 - **Base URL:** `https://convexityos.com/api/v1`
 - **Live OpenAPI schema:** `https://convexityos.com/api/v1/openapi.json` (source of truth; [`openapi.json`](openapi.json) in this repo is a pinned snapshot)

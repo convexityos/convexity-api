@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: SDKs, Provenance Verifiers & Freshness Evals
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Validate OpenAPI and MCP manifests
+        run: |
+          python3 -m json.tool openapi.json > /dev/null
+          python3 -m json.tool mcp/server.json > /dev/null
+          python3 -m json.tool mcp/mandate-pricing.json > /dev/null
+
+      - name: Run Python SDK and provenance tests
+        run: python3 -m unittest discover -s sdk/python/tests -v
+
+      - name: Run agent freshness and provenance evals
+        run: |
+          python3 -m unittest discover -s evals -v
+          python3 evals/agent_freshness_eval.py
+
+      - name: Run TypeScript SDK and provenance tests
+        run: node --test sdk/typescript/client.test.ts sdk/typescript/provenance.test.ts
